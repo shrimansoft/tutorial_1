@@ -93,7 +93,7 @@ class FlowGraph:
             path = []  # To store the current path
             s = sink
             while s != source:
-                path.append((s, parent[s]))
+                path.append((parent[s], s))
                 s = parent[s]
 
             def c_f(u,v):
