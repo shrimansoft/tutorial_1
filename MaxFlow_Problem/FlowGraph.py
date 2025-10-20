@@ -16,8 +16,8 @@ class FlowGraph:
         graph : numpy.ndarray or list
             Adjacency matrix representing the residual graph
         """
-        self.graph = np.array(graph, dtype=float)
-        self.rows = self.graph.shape[0]
+        self.graph: np.ndarray = np.array(graph, dtype=float)
+        self.rows: int = self.graph.shape[0]
     
     def BFS(self, s, t):
         """
@@ -38,9 +38,9 @@ class FlowGraph:
             Array storing parent node for each node in the path
         """
         # To store the path, by storing parent node for each node
-        parent = np.full(self.rows, -1, dtype=int)
+        parent: np.ndarray = np.full(self.rows, -1, dtype=int)
         # Initialize all nodes as unvisited
-        visited = np.zeros(self.rows, dtype=bool)
+        visited: np.ndarray = np.zeros(self.rows, dtype=bool)
         
         # Create a queue for BFS
         queue = deque()
@@ -50,19 +50,17 @@ class FlowGraph:
         # BFS Loop
         while queue:
             u = queue.popleft()  # Dequeue front element
-            
-            # Loop through all vertices connected to u
-            for ind in range(self.rows):
-                # Condition for finding a feasible path: node not visited and edge has capacity
-                if not visited[ind] and self.graph[u, ind] > 0:
-                    queue.append(ind)  # Enqueue the node
-                    visited[ind] = True  # Mark it visited
-                    parent[ind] = u  # Keep track of the parent nodes
-                    
-                    # If we reach the sink, return true
-                    if ind == t:
-                        return True, parent
-        
+
+            unvisited_neighbours = [i for i in range(self.rows) if self.graph[u, i] > 0 and not visited[i]]
+
+            for ind in unvisited_neighbours:
+
+                queue.append(ind)  # Enqueue the node
+                visited[ind] = True  # Mark it visited
+                parent[ind] = u  # Keep track of the parent nodes
+                # If we reach the sink, return true
+                if ind == t:
+                    return True, parent
         # If BFS is complete without finding sink, return false
         return False, parent
     
@@ -91,22 +89,22 @@ class FlowGraph:
             found, parent = self.BFS(source, sink)
             if not found:
                 break  # No more augmenting path, exit loop
-            
-            # Find the maximum flow through the path found by BFS
-            path_flow = float('inf')
+
+            path = []  # To store the current path
             s = sink
             while s != source:
-                path_flow = min(path_flow, self.graph[parent[s], s])
+                path.append((s, parent[s]))
                 s = parent[s]
+
+            def c_f(u,v):
+                return self.graph[u,v]
+            # Find the maximum flow through the path found by BFS
+            path_flow = min(c_f(u, v) for u,v in path)
             
             # Update residual capacities of the edges and reverse edges
-            v = sink
-            while v != source:
-                u = parent[v]
+            for u, v in path:
                 self.graph[u, v] -= path_flow
-                # Update reverse edge as well
                 self.graph[v, u] += path_flow
-                v = parent[v]  # Update for checking next flow edge
             
             # Add path flow to the overall flow
             max_flow += path_flow
