@@ -16,18 +16,21 @@ import matplotlib.pyplot as plt
 
 # Define the weighted graph (adjacency matrix)
 # L4 slide 28
+
+n = np.inf
+
 Cost_matrix = np.array([
-    [0,      np.inf, 2,      3,      4,      np.inf, np.inf, np.inf, np.inf, np.inf, np.inf],
-    [np.inf, 0,      3,      2,      np.inf, 4,      np.inf, np.inf, np.inf, np.inf, np.inf],
-    [2,      3,      0,      np.inf, 1,      2,      np.inf, np.inf, np.inf, np.inf, np.inf],
-    [3,      2,      np.inf, 0,      2,      np.inf, 3,      np.inf, np.inf, np.inf, np.inf],
-    [4,      np.inf, 1,      2,      0,      np.inf, np.inf, 3,      4,      np.inf, np.inf],
-    [np.inf, 4,      2,      np.inf, np.inf, 0,      np.inf, np.inf, 2,      3,      np.inf],
-    [np.inf, np.inf, np.inf, 3,      np.inf, np.inf, 0,      np.inf, np.inf, 4,      2],
-    [np.inf, np.inf, np.inf, np.inf, 3,      np.inf, np.inf, 0,      np.inf, np.inf, np.inf],
-    [np.inf, np.inf, np.inf, np.inf, 4,      2,      np.inf, np.inf, 0,      np.inf, np.inf],
-    [np.inf, np.inf, np.inf, np.inf, np.inf, 3,      4,      np.inf, np.inf, 0,      np.inf],
-    [np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, 2,      np.inf, np.inf, np.inf, 0]
+[0,n,2,3,4,n,n,n,n,n,n],
+[n,0,3,2,n,4,n,n,n,n,n],
+[2,3,0,n,1,2,n,n,n,n,n],
+[3,2,n,0,2,n,3,n,n,n,n],
+[4,n,1,2,0,n,n,3,4,n,n],
+[n,4,2,n,n,0,n,n,2,3,n],
+[n,n,n,3,n,n,0,n,n,4,2],
+[n,n,n,n,3,n,n,0,n,n,n],
+[n,n,n,n,4,2,n,n,0,n,n],
+[n,n,n,n,n,3,4,n,n,0,n],
+[n,n,n,n,n,n,2,n,n,n,0]
 ], dtype=float)
 
 # Create graph excluding infinite weights
